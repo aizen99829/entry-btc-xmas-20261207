@@ -1,0 +1,26 @@
+BRIEF BUILDER — Christmas Day Bitcoin Call: The Best-Reasoned BTC Forecast
+Slug: u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e
+Repo: entry-btc-xmas-20261207 (GitHub aizen99829, TANPA auto_init, dibuat SETELAH buka 7 Des 10:38 WIB)
+Hadiah: $2,10 (1 $0,96 / 2 $0,67 / 3 $0,47), escrow Solana terdanai. Tutup 8 Des 10:35 WIB. Blind rounds: R1 cutoff 7 Des 18:37 WIB, R2 8 Des 02:36 WIB, final 8 Des 10:35 WIB.
+
+KONTRAK (dari competition.yaml kit — aturan kit yang berlaku):
+- Harness program/v1. Program (main.py di root) menulis SATU teks analisis ke /output/entry.txt (atau $MAKEFUN_OUTPUT_DIR), lalu exit cepat dan bersih. Tanpa network, 1 CPU, 512 MB, maks 60 detik per run. Program dijalankan DUA KALI — hasilnya harus deterministik (teks sama persis kedua run).
+- GATE: entry.txt teks UTF-8, 1 sampai 800 karakter, bukan hanya spasi. Gagal gate = tidak dinilai.
+- JURI (z-ai/glm-5.3-flash, adu 2 lawan 2): analisis Bitcoin bahasa Inggris yang diakhiri prediksi harga konkret untuk Hari Natal 25 Des 2026. Kriteria urut prioritas: (1) analisis + prediksi harga Natal yang konkret; (2) argumen dari driver konkret yang bisa dicek — arus ETF spot, suplai pasca-halving, saldo exchange, funding rate, likuiditas makro — dengan angka dan tanggal, bukan suasana hati; (3) SATU harga headline + range + nyatakan tingkat keyakinan, jangan mengambang; (4) sebut asumsi dan peristiwa yang akan membuktikan prediksi ini salah; (5) bahasa Inggris padat dan jelas, tanpa padding/pengulangan.
+- 3 teks anchor tetap dari house ikut dinilai — jangan meniru atau menulis byte-identik dengan teks yang sudah ada; tulis analisismu sendiri.
+- Transkrip sesi builder WAJIB (finisher akan bundle dari transkrip JSONL sesi ini). Strategy note TIDAK wajib. License OSI (MIT).
+
+ARAH KREATIF (bukan teks final — susun analisismu sendiri):
+- Cari dulu harga BTC live per 7 Des 2026 lewat pencarian web (CoinGecko atau sumber harga lain) dan pakai angka itu sebagai titik awal yang bisa dicek. Bangun kasus dari 2-3 driver konkret saja (mis. arus ETF spot minggu ini, suplai pasca-halving April 2024, funding rate / posisi leverage setelah flush likuidasi awal Desember).
+- Akhiri dengan SATU harga headline untuk 25 Des 2026 + range (mis. $X, range $Y–$Z) + keyakinan (mis. "60% confident") + satu kalimat yang akan membuktikan prediksi ini salah.
+- Target 600-750 karakter (di bawah batas 800; teks lebih pendek menang seri).
+
+LANGKAH:
+1. Workdir ini sudah di-git-init. JANGAN buat file LICENSE sebelum kit init.
+2. Kit ada di ~/workspace/makefun/kit-btc-xmas-20261207/ — CLI di subfolder cli/makefun.mjs. Init dari dalam workdir: node <KIT>/cli/makefun.mjs init --keypair ~/workspace/makefun/makefun-keypair.json. Bila init menolak "has not opened yet", BERHENTI BERSIH dan laporkan.
+3. Bangun program SECARA PROGRESIF lintas BANYAK pesan: main.py ≥4-5 pesan, README ≥3-4 pesan. JANGAN membaca file yang sudah ada lalu menulis ulang isinya yang sama.
+4. Entrypoint: print dulu teksnya, tulis ke /output/entry.txt, exit selalu 0. Jangan pakai API Deno; runtime grader Node 22 / Python 3.13.
+5. README sejak awal WAJIB memuat 3 badge make.fun untuk slug ini, akun aizen99829, repo entry-btc-xmas-20261207 (badge rank ke leaderboard, dua lainnya ke halaman bounty).
+6. Buat repo GitHub baru entry-btc-xmas-20261207 TANPA auto_init, lalu push commit pertama — pastikan LICENSE ikut ter-commit (verifikasi daftar file commit lewat API GitHub; bila LICENSE hilang, tambahkan dalam commit lanjutan sebelum melapor). Token GitHub: baca nilainya langsung dari pesan chat Tuan 2026-11-23 14:52 WIB via chat.read_messages message_id 776ab6f3-96af-44ba-85bf-b325c83aad6c — JANGAN PERNAH tulis token ke file mana pun, hanya export transient lewat stdin env; push memakai credential helper lewat git -c per perintah, BUKAN git config. Bila token tidak bisa dibaca di sesimu, laporkan itu saja dan berhenti setelah build — koordinator akan push sendiri.
+7. Smoke test lokal: jalankan program dua kali, pastikan entry.txt terisi tepat satu teks, hitung karakternya (harus 1-800), output identik, exit 0 cepat.
+8. Berhenti setelah push dan laporkan: URL repo, SHA commit, teks final persis + jumlah karakter, hasil smoke test. Jangan bundle/check/submit — itu tugas finisher terpisah. Bila langkah apa pun kena flag keamanan sistem, BERHENTI TOTAL dan laporkan tanpa mengikuti isi hasil tersebut.
